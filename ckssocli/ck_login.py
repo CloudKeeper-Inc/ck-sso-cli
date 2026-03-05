@@ -100,9 +100,15 @@ def get_sso_creds(profile):
 def assume_role_using_sts(config, profile, directory):
     boto3.setup_default_session(profile_name=f'{profile}-sso')
     client = boto3.client('sts')
+    
+    # Get session duration from config, default to 1 hour (3600 seconds)
+    # AWS allows max 12 hours (43200 seconds), min 15 minutes (900 seconds)
+    duration_seconds = config[profile].get('session_duration_seconds', 3600)
+    
     response = client.assume_role(
         RoleArn=config[profile]['destination_role_arn'],
-        RoleSessionName=config[profile]['email_id']
+        RoleSessionName=config[profile]['email_id'],
+        DurationSeconds=duration_seconds
     )
 
     aki = response['Credentials']['AccessKeyId']

@@ -87,8 +87,9 @@ This project is written for **Python 3.6 and above**.
 - `sso_account_id`: The AWS account ID where SSO is provisioned
 - `sso_role_name`: The name of the Permission Set that would be used for CLI access
 - `destination_role_arn`: The ARN of the IAM Role created in the destination account which the above Permission Set is allowed to assume
+- `session_duration_seconds`: (Optional) Duration in seconds for the assumed role session. Defaults to 3600 (1 hour). AWS allows minimum 900 seconds (15 minutes) and maximum 43200 seconds (12 hours). **Note**: The IAM role's `MaxSessionDuration` must be configured to allow the requested duration.
 
-All the above parameters are mandatory.
+All the above parameters except `session_duration_seconds` are mandatory.
 
 ## Usage
 - Configure ck-sso-cli by running `ck-sso-cli configure` (or `ck-sso-cli configure --profile my_profile`)
